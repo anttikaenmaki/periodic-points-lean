@@ -1,0 +1,14 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "PeriodicPoints.period3_tfae",
+  "PeriodicPoints.abcConjecture_tfae",
+  "PeriodicPoints.abcConjecture_iff_parameters"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}

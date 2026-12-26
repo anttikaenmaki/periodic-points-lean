@@ -1,0 +1,16 @@
+# The files which a reader and Palomar need go into the repository, and nothing else.
+# A new file which belongs there needs a line here.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/formalization.yaml
+!/comparator.json
+!/lean-toolchain
+!/lakefile.toml
+!/lake-manifest.json
+!/Challenge.lean
+!/Solution.lean
+!/PeriodicPoints.lean
+!/PeriodicPoints/
+.DS_Store

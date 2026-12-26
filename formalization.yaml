@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# The metadata of this formalization, in the form which the registry Palomar reads.
+version: "v0.4"
+
+project:
+  name: "Lean formalization of \"Rational period-three cycles in the quadratic family and the ABC conjecture\""
+  # The abstract which Palomar shows: the main results, for a mathematician outside the area.
+  description: >-
+    The quadratic polynomials f(x) = x² + c with a rational number c are a standard family in arithmetic
+    dynamics. A rational cycle of exact period three consists of three different rational numbers
+    which f permutes cyclically. Such cycles exist for infinitely many c. The denominator of such a
+    c is a square d², and for a point x₀ of the cycle the sum x₀ + f(x₀), written as a/b in lowest
+    terms, determines c and x₀. The ABC conjecture is about coprime integers a and b with
+    ab(a + b) ≠ 0: for every exponent greater than one there is a constant such that the largest of
+    |a|, |b|, and |a + b| is at most this constant times the power with this exponent of the radical
+    of ab(a + b), the product of the primes which divide it.
+
+    The main theorem (Theorem 2.2) compares the two for each exponent κ separately. The inequality
+    max{|a|, |b|, |a + b|} ≤ C rad(ab(a + b))^κ for all coprime integers with ab(a + b) ≠ 0 is
+    equivalent to max{|a|, |b|, |a + b|} ≤ C rad(d)^κ for all rational cycles of exact period three,
+    with the same constant C, and also to a bound |m| ≤ C' rad(n)^(6κ) for every c = m/n in lowest
+    terms which has such a cycle. So the ABC conjecture holds if and only if for every ε > 0 there
+    is a constant C with |m| ≤ C rad(n)^(6 + ε) for all these numbers c.
+
+    The project proves this theorem in Lean 4 with Mathlib without any assumption, and with it the
+    other results of the paper, among them the parametrization of the cycles of period three and a
+    description of their locus in a model of the iteration in the plane. Two propositions outside
+    the main theorem take a theorem of the literature as an explicit hypothesis.
+  # People only: a program or a model is neither an author nor a maintainer.
+  authors: ["Antti Käenmäki", "Pekka Kosunen"]
+  responsible_maintainers: ["Antti Käenmäki"]
+  # The same license as in the file LICENSE, by its SPDX name, such as Apache-2.0.
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.NT, math.DS]
+  msc2020: ["37P35", "11D61", "11D75", "11G30"]
+
+sources:
+  - title: "Rational period-three cycles in the quadratic family and the ABC conjecture"
+    authors: ["Antti Käenmäki", "Pekka Kosunen"]
+    type: paper
+    id: "arXiv:2610.39820"
+    relationship: formalizes
+    # "participated" when the authors of the paper made the formalization.
+    author_endorsement: "participated"
+    note: "The formalized version is the one of December 26, 2026."
+  - title: "S. Piipponen and T. Erkama, Rational cycles of quadratic polynomials, JP J. Algebra Number Theory Appl. 33 (2014), no. 2, 113–132, p. 129"
+    relationship: background
+    note: "They observed that the ABC conjecture is equivalent to a bound on the height of a rational cycle of period three by a power of the radical of its common denominator. This is the equivalence of the first two conditions of abcConjecture_tfae, for all exponents greater than one at once. The paper states and proves it for each exponent separately, with the same constant, and with a third condition on c alone."
+  - title: "J.-H. Evertse, On equations in S-units and the Thue–Mahler equation, Invent. Math. 75 (1984), 561–584, Theorem 1"
+    relationship: background
+    note: "For nonzero l and μ in a number field of degree m, the equation l x + μ y = 1 has at most 3 * 7^(m + 2s) solutions in S-units, where S is a finite set of s primes which contains the infinite ones. The project does not prove this and takes it as the hypothesis EvertseTheorem, of other statements than the main theorems."
+  - title: "C. L. Stewart and K. Yu, On the abc conjecture, II, Duke Math. J. 108 (2001), 169–181, Theorem 1"
+    relationship: background
+    note: "There is c > 0 such that z < exp(c G^(1/3) (log G)^3) for all positive integers x, y, and z with x + y = z and gcd(x, y, z) = 1, where G is the product of the primes which divide xyz. The project does not prove this and takes it as the hypothesis StewartYuTheorem, of other statements than the main theorems."
+
+status:
+  # What is and what is not formalized, with every assumption and every narrower form.
+  scope: >-
+    The main theorem of the paper, Theorem 2.2, is stated in Challenge.lean and proved, without an
+    assumption from the literature. The library also proves every other theorem, proposition, and
+    lemma of the paper, the two remarks, and claims of the running text; README.md lists each
+    numbered item with its Lean names and its assumptions, and it says what has no Lean statement.
+
+    Two results of the literature are assumed, each by one proposition outside the main theorem.
+    Evertse's bound for the number of solutions of the S-unit equation is a hypothesis of
+    Proposition 2.3, and the inequality of Stewart and Yu is a hypothesis of Proposition 2.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: "PeriodicPoints.period3_tfae"
+      file: "PeriodicPoints/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PeriodicPoints.abcConjecture_tfae"
+      file: "PeriodicPoints/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "PeriodicPoints.abcConjecture_iff_parameters"
+      file: "PeriodicPoints/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    # One entry for each way of working: manual, copilot, agent, autonomous, or other.
+    - method: "agent"
+      # The models, and the program which ran them; an entry for manual work has neither.
+      models:
+        - "Claude Opus 5.6 (claude-opus-5-6, Anthropic)"
+        - "Claude Fable 5.2 (claude-fable-5-2, Anthropic)"
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        A coordinating session which writes the definitions and the statements, one agent for one or
+        two Lean files which proves their statements and cannot change them, separate agents which
+        compare the statements with the paper, and a script which builds the project, looks at the
+        axioms of every constant, and finds every statement which has changed.
+  notes: >-
+    The models wrote the definitions, the statements, and the proofs in Lean from the LaTeX source of
+    the paper, at the request of one of its authors: the first one for the version of November 30,
+    2026, and the second one what changed with the version of December 25, 2026.
+
+fidelity:
+  # Where the Lean statements depart from the paper, or that they do not.
+  divergences: >-
+    Theorem 2.2 is stated for every real exponent κ; the paper assumes κ > 0. Its first two conditions
+    hold with the same constant for every real C, not only for C > 0. Condition (2) contains
+    the claim that the denominator of c is a square d², because the paper writes den(c) = d² there.
+    The third theorem is the form which the result has in the abstract of the paper. No statement is
+    weaker than in the paper.
+
+review:
+  # Before the submission: unchecked, agent-reviewed, self-assessed, author-verified, or other words.
+  status: "author-verified"
+  notes: >-
+    An author of the paper compared the Lean statements of every numbered statement and of the claims
+    of the running text, together with the definitions on which they depend, with the paper, and
+    accepted the wording of both assumed results. Agents which had not written the statements
+    compared every numbered statement with the paper, clause by clause, and both assumed results
+    were compared with their sources. Lean's comparator checks that Challenge.lean and the library
+    agree.
+
+alignment:
+  namespace: "PeriodicPoints"
+  statements:
+    - source: "Theorem 2.2"
+      lean: "PeriodicPoints.period3_tfae"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2.2, the last sentence"
+      lean: "PeriodicPoints.abcConjecture_tfae"
+      module: "Challenge"
+      status: "proved"
+    - source: "Abstract and Section 1"
+      lean: "PeriodicPoints.abcConjecture_iff_parameters"
+      module: "Challenge"
+      status: "proved"

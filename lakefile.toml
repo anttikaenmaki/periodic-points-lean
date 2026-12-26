@@ -1,0 +1,28 @@
+name = "PeriodicPoints"
+version = "0.1.0"
+defaultTargets = ["PeriodicPoints"]
+
+# The options with which Mathlib itself is built, so that statements and proofs
+# behave here as they do there.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+# The glob covers the root module and every submodule.
+[[lean_lib]]
+name = "PeriodicPoints"
+globs = ["PeriodicPoints", "PeriodicPoints.*"]
+
+# The main statements on Mathlib alone, and their proof from the library; see comparator.json.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
