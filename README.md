@@ -2,9 +2,9 @@
 
 A formalization in Lean 4 with Mathlib of the paper "Rational period-three cycles in the quadratic
 family and the ABC conjecture" by Antti Käenmäki and Pekka Kosunen,
-[arXiv:2610.39820](https://arxiv.org/abs/2610.39820). The formalized version is the one of December
-26, 2026, and the numbers of the theorems and of the displays are its numbers. Version 1 on arXiv,
-of October 29, 2026, has another title, "Rational points of exact period three for the quadratic
+[arXiv:2610.39820](https://arxiv.org/abs/2610.39820). The formalized version is to appear on arXiv
+as version 2, and the numbers of the theorems and of the displays are its numbers. Version 1, of
+October 29, 2026, has another title, "Rational points of exact period three for the quadratic
 family", and several of its statements are other ones; among them is Theorem 2.2, which gives one
 direction only. It does not have Proposition 7.3 and Remarks 7.4 and 7.5.
 
@@ -193,7 +193,7 @@ lake build
 placeholder `sorry` on purpose. On Linux, `lake comparator` checks that the two agree.
 
 <!-- BEGIN generated: facts -->
-The project is at Lean and Mathlib v4.37.1. The library has 13 files and a root module, with 4,497 lines and 256 theorems and lemmas. None of its 522 constants depends on an axiom other than [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice), and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound). The formalized version of the paper is the version of December 26, 2026. The statements and their numbers are those of this version.
+The project is at Lean and Mathlib v4.37.1. The library has 13 files and a root module, with 4,497 lines and 256 theorems and lemmas. None of its 522 constants depends on an axiom other than [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice), and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound). The formalized version of the paper is the one which is to appear on arXiv as version 2. The statements and their numbers are those of this version.
 <!-- END generated: facts -->
 
 ## Conventions

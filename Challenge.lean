@@ -8,7 +8,7 @@ public import Mathlib
 This file states the main theorem of the paper "Rational period-three cycles in the quadratic family
 and the ABC conjecture" by Antti Käenmäki and Pekka Kosunen (arXiv:2610.39820), with every definition
 which it needs, on Mathlib alone. The library `PeriodicPoints` proves it under the same names. The
-version of the paper is the one of December 26, 2026.
+version of the paper is the one which is to appear on arXiv as version 2.
 
 ## What the theorems say
 

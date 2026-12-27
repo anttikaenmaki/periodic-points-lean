@@ -44,7 +44,7 @@ sources:
     relationship: formalizes
     # "participated" when the authors of the paper made the formalization.
     author_endorsement: "participated"
-    note: "The formalized version is the one of December 26, 2026."
+    note: "The formalized version is to appear on arXiv as version 2."
   - title: "S. Piipponen and T. Erkama, Rational cycles of quadratic polynomials, JP J. Algebra Number Theory Appl. 33 (2014), no. 2, 113–132, p. 129"
     relationship: background
     note: "They observed that the ABC conjecture is equivalent to a bound on the height of a rational cycle of period three by a power of the radical of its common denominator. This is the equivalence of the first two conditions of abcConjecture_tfae, for all exponents greater than one at once. The paper states and proves it for each exponent separately, with the same constant, and with a third condition on c alone."
